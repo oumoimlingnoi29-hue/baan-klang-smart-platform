@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Thai Government Modern - Navy Blue & Gold */
+    --background: 210 20% 98%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 215 65% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 75% 55%;
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 210 15% 93%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 215 50% 92%;
+    --accent-foreground: 215 65% 28%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 18% 87%;
+    --input: 210 18% 87%;
+    --ring: 215 65% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gov-navy: 215 65% 28%;
+    --gov-gold: 38 75% 55%;
+    --gov-gold-light: 38 80% 70%;
+    --gov-sky: 205 85% 55%;
+    --gov-green: 152 55% 42%;
+    --gov-orange: 25 90% 55%;
+    --gov-red: 0 72% 51%;
+    --gov-surface: 210 25% 96%;
+    --gov-surface-elevated: 0 0% 100%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(215 65% 28%), hsl(215 55% 38%), hsl(205 85% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(38 75% 55%), hsl(38 80% 65%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 25% 97%));
+
+    --shadow-card: 0 1px 3px hsl(215 65% 28% / 0.06), 0 4px 12px hsl(215 65% 28% / 0.04);
+    --shadow-elevated: 0 4px 16px hsl(215 65% 28% / 0.08), 0 12px 32px hsl(215 65% 28% / 0.06);
+    --shadow-hero: 0 8px 32px hsl(215 65% 28% / 0.15), 0 20px 60px hsl(215 65% 28% / 0.1);
+
+    --sidebar-background: 215 65% 28%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 38 75% 55%;
+    --sidebar-primary-foreground: 220 30% 15%;
+    --sidebar-accent: 215 55% 35%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 215 50% 35%;
+    --sidebar-ring: 38 75% 55%;
+
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 210 20% 92%;
+    --card: 220 22% 12%;
+    --card-foreground: 210 20% 92%;
+    --popover: 220 22% 12%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 205 85% 55%;
+    --primary-foreground: 220 30% 10%;
+    --secondary: 38 65% 50%;
+    --secondary-foreground: 220 30% 10%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 15% 60%;
+    --accent: 215 40% 22%;
+    --accent-foreground: 205 85% 65%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 18% 22%;
+    --input: 220 18% 22%;
+    --ring: 205 85% 55%;
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 38 65% 50%;
+    --sidebar-primary-foreground: 220 30% 10%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 18% 18%;
+    --sidebar-ring: 38 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-hero {
+    box-shadow: var(--shadow-hero);
+  }
+
+  .glass-card {
+    background: hsl(0 0% 100% / 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(210 18% 87% / 0.5);
+  }
+}
